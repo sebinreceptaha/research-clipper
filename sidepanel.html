@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Research Clipper</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="header-title">
+      <h1>Research Clipper</h1>
+      <label class="pill-toggle" title="Sayfada metin seçince '+ Kaydet' butonu göster/gizle">
+        <input type="checkbox" id="saveButtonToggle" checked>
+        <span class="pill-toggle-track"><span class="pill-toggle-thumb"></span></span>
+      </label>
+    </div>
+    <div class="header-icons">
+      <button id="infoBtn" class="icon-btn" title="Hakkında">ⓘ</button>
+      <button id="backupBtnToggle" class="icon-btn" title="Yedekle / İçe Aktar">⇅</button>
+      <button id="exportToggleBtn" class="icon-btn" title="Dışa aktarma seçenekleri">⬇</button>
+      <button id="themeBtn" class="icon-btn" title="Karanlık/Aydınlık mod">☀</button>
+    </div>
+  </header>
+
+  <div class="font-toolbar">
+    <span id="globalFontControls" class="global-font-controls">
+      <input type="range" id="fontSizeRange" min="12" max="22" step="1" title="Yazı tipi boyutu">
+      <span id="fontSizeValue"></span>
+      <select id="fontFamilySelect" title="Yazı tipi">
+        <option value="system-ui, sans-serif">Sistem (Sans)</option>
+        <option value="Georgia, serif">Serif</option>
+        <option value="'Courier New', monospace">Monospace</option>
+      </select>
+      <label class="checkbox-label-inline" title="Notlarda otomatik yazım denetimi">
+        <input type="checkbox" id="spellcheckToggle" checked> Yazım denetimi
+      </label>
+      <button id="clearAllBtn" class="icon-btn-small" title="Her şeyi sil (alıntılar, defter, kaynaklar)">🗑</button>
+    </span>
+  </div>
+
+  <section id="exportPanel" class="settings-panel hidden">
+    <label id="exportTopicLabel">
+      Hangi konular
+      <select id="exportTopic">
+        <option value="__all__">Tüm konular</option>
+      </select>
+    </label>
+    <label>
+      Kaynakça stili
+      <select id="exportFormat">
+        <option value="markdown">Serbest</option>
+        <option value="apa">APA</option>
+        <option value="mla">MLA</option>
+      </select>
+    </label>
+    <label>
+      Dosya türü
+      <select id="exportFileType">
+        <option value="markdown">Markdown (.md)</option>
+        <option value="txt">Düz Metin (.txt)</option>
+        <option value="html">HTML (.html)</option>
+      </select>
+    </label>
+    <button id="exportBtn" class="primary-btn">İndir</button>
+  </section>
+
+  <section id="backupPanel" class="settings-panel hidden">
+    <button id="backupBtn" class="primary-btn">Yedekle (JSON)</button>
+    <div class="import-row">
+      <label for="importInput" class="rc-file-btn">İçe Aktar (JSON)</label>
+      <span id="importFileName" class="hint">Dosya seçilmedi</span>
+    </div>
+    <input type="file" id="importInput" accept="application/json" class="rc-visually-hidden">
+    <p class="hint">İçe aktarma, mevcut alıntılarla birleştirilir; aynı metin + aynı sayfa eşleşenler atlanır.</p>
+  </section>
+
+  <div class="mode-tabs">
+    <button class="mode-tab" data-mode="cards">Alıntılar</button>
+    <button class="mode-tab" data-mode="notebook">Defter</button>
+  </div>
+
+  <div id="cardsView">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Ara...">
+      <select id="sortSelect" title="Sıralama">
+        <option value="newest">En yeni</option>
+        <option value="oldest">En eski</option>
+        <option value="site">Siteye göre</option>
+      </select>
+    </div>
+
+    <main id="quoteList"></main>
+
+    <section class="sources-section">
+      <div class="sources-title">
+        Kaynakça (<span id="cardsSourceCount">0</span>)
+        <button id="cardsCopySourcesBtn" class="icon-btn-small copy-sources-btn" title="Kaynakçayı kopyala">⧉</button>
+      </div>
+      <ul id="cardsSourcesList"></ul>
+    </section>
+  </div>
+
+  <div id="notebookView" class="hidden">
+    <div class="search-bar">
+      <input type="text" id="notebookSearchInput" placeholder="Ara...">
+      <span id="notebookSearchCount" class="search-count"></span>
+      <button id="notebookUndoBtn" class="icon-btn-small" title="Geri al (Ctrl+Z)">↶</button>
+      <button id="notebookRedoBtn" class="icon-btn-small" title="İleri al (Ctrl+Shift+Z)">↷</button>
+    </div>
+    <div id="notebookText" contenteditable="true" data-placeholder="Buraya serbestçe yaz. Kaydettiğin alıntılar da otomatik olarak buraya eklenir..."></div>
+    <section class="sources-section">
+      <div class="sources-title">
+        Kaynaklar (<span id="sourceCount">0</span>)
+        <button id="copySourcesBtn" class="icon-btn-small copy-sources-btn" title="Kaynakçayı kopyala">⧉</button>
+      </div>
+      <ul id="sourcesList"></ul>
+    </section>
+  </div>
+
+  <template id="quoteTemplate">
+    <div class="quote-card">
+      <textarea class="quote-text"></textarea>
+      <div class="quote-meta"></div>
+      <input class="topic-input" type="text" placeholder="Konu başlığı">
+      <textarea class="note-input" placeholder="Not ekle..."></textarea>
+      <div class="quote-actions">
+        <button class="deleteBtn">Sil</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

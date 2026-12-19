@@ -1,0 +1,35 @@
+.rc-save-btn {
+  position: absolute;
+  z-index: 2147483647;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.rc-save-btn:hover {
+  background: #1d4ed8;
+}
+
+.rc-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  background: #16a34a;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: system-ui, sans-serif;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.rc-toast-warn {
+  background: #d97706;
+}

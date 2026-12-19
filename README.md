@@ -12,11 +12,6 @@ notları ve kaynakları tek bir yerde, kaynakçasıyla birlikte toplamak için.
 3. Alıntılar (kart bazlı) ya da Defter (serbest metin) görünümünde düzenleyin.
 4. Markdown, düz metin, HTML olarak ya da kaynakçayla (APA/MLA) dışa aktarın.
 
-## Nasıl çalışır
-
-Bir içerik betiği (content script) sayfadaki seçimi ve meta verisini okur; arka plandaki servis
-çalışanı bunu kaydeder. Her şey uzantının kendi deposunda tutulur.
-
 ## Verileriniz
 
 Hiçbir veri dışarıya gönderilmez — her şey `chrome.storage.local` üzerinde, kendi
@@ -24,7 +19,7 @@ tarayıcınızda kalır. Yedekleme isterseniz JSON dosyası olarak indirilip ger
 
 ## Özellikler
 
-- İki çalışma modu: Alıntılar (kart, konu başlıklarına göre gruplu) ve Defter
+- İki çalışma modu: Alıntılar (kart, konu başlıklarına göre gruplanan) ve Defter
 - Konulara göre gruplama, sürükle-bırak ile yeniden düzenleme
 - Geri al / ileri al, arama, açık/koyu tema
 - Yazı tipi/boyutu ve yazım denetimi ayarları
@@ -50,11 +45,6 @@ quotes, notes and sources scattered across dozens of research tabs in one place.
 2. Source metadata (title, author, date, URL) is extracted automatically.
 3. Edit in Cards (topic-grouped) or Notebook (free-form) view.
 4. Export as Markdown, plain text, HTML, or with a citation (APA/MLA).
-
-## How it works
-
-A content script reads the selection and the page's metadata; a background service worker
-saves it. Everything is kept in the extension's own storage.
 
 ## Your data
 
